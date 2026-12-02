@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order status | Kullad Cafe</title><link rel="stylesheet" href="style.css"></head><body>
+<header><span class="logo">Kullad Cafe</span><nav><a href="index.html">Home</a><a href="orders.html">Order status</a></nav></header>
+<section style="padding-top:34px"><h2 class="title">Order status board</h2>
+<p class="note">Counter staff add an order, then move it from Received to Being prepared to Done. Orders are saved in this browser only (demo, no server).</p>
+<p><input id="item" placeholder="Order, e.g. 2 x [item]"> <button onclick="add()">Add order</button> <button onclick="clearDone()" style="background:#777">Clear done</button></p>
+<div class="board"><div class="col new"><h3>Received</h3><div id="new"></div></div>
+<div class="col prep"><h3>Being prepared</h3><div id="prep"></div></div>
+<div class="col done"><h3>Done</h3><div id="done"></div></div></div></section>
+<script>
+let orders=JSON.parse(localStorage.getItem('kc_orders')||'[]'),n=+localStorage.getItem('kc_n')||1;
+const next={new:'prep',prep:'done'},label={new:'Start preparing',prep:'Mark done'};
+function save(){localStorage.setItem('kc_orders',JSON.stringify(orders));localStorage.setItem('kc_n',n)}
+function add(){const i=document.getElementById('item');if(!i.value.trim())return;orders.push({id:n++,text:i.value.trim(),s:'new'});i.value='';save();draw()}
+function adv(id){const o=orders.find(x=>x.id===id);o.s=next[o.s];save();draw()}
+function clearDone(){orders=orders.filter(o=>o.s!=='done');save();draw()}
+function draw(){['new','prep','done'].forEach(s=>{const el=document.getElementById(s);el.innerHTML='';
+orders.filter(o=>o.s===s).forEach(o=>{const d=document.createElement('div');d.className='order';
+d.innerHTML='<b>#'+o.id+'</b> '+o.text.replace(/</g,'&lt;')+(next[s]?'<br><button onclick="adv('+o.id+')">'+label[s]+'</button>':'');el.appendChild(d)})})}
+draw();
+</script></body></html>
