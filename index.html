@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kullad Cafe | BTM 2nd Stage, Bangalore</title><link rel="stylesheet" href="style.css"></head><body>
+<header><span class="logo">Kullad Cafe</span><nav><a href="#about">About</a><a href="#menu">Menu</a><a href="#visit">Visit</a><a href="orders.html">Order status</a></nav></header>
+<div class="hero"><div>
+<div class="hand">chai, parathas &amp; good times</div>
+<h2>Kullad Cafe</h2>
+<p>Honest, pocket-friendly veg food in BTM 2nd Stage, Bangalore.</p>
+<span class="pill">Pure veg</span><span class="pill" style="background:var(--clay)">Budget friendly</span></div>
+<svg class="kulhad" viewBox="0 0 200 220" role="img" aria-label="Clay kulhad cup with steam">
+<g class="steam" fill="none" stroke="#b4532a" stroke-width="4" stroke-linecap="round"><path d="M70 50 C60 35 80 25 70 10"/><path d="M100 55 C90 40 110 28 100 12"/><path d="M130 50 C120 35 140 25 130 10"/></g>
+<path d="M45 75 H155 L138 195 Q137 205 126 205 H74 Q63 205 62 195 Z" fill="#b4532a" stroke="#7a3217" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="100" cy="75" rx="55" ry="10" fill="#7a3217"/><ellipse cx="100" cy="75" rx="47" ry="6" fill="#e8a317"/>
+<path d="M58 120 H142 M62 150 H138" stroke="#e8a317" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path d="M85 175 l15 -18 l15 18" fill="none" stroke="#fbf1de" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+<svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none"><path d="M0 18 Q75 0 150 18 T300 18 T450 18 T600 18 T750 18 T900 18 T1050 18 T1200 18 V36 H0Z" fill="#f0dcb8"/></svg>
+<div class="menu-band" style="margin-top:-1px"><section id="about"><h2 class="title">About</h2>
+<p>Kullad Cafe is a pure veg, budget-friendly cafe in BTM 2nd Stage, Bangalore. Breakfast, snacks, parathas, sandwiches, Maggi, fried rice, simple meals, tea, coffee and shakes. A favourite with students and anyone who wants good food at a fair price.</p>
+<div class="stamp"><b>Up to 40% off</b><small>dine-in, on Magicpin. Terms apply, check the app before you visit.</small></div></section></div>
+<section id="menu"><h2 class="title">Menu</h2><p>A selection from the menu. Prices change, so check Zomato or Magicpin for the current list.</p>
+<div id="menu-grid" class="grid"></div></section>
+<div class="menu-band"><section id="visit"><h2 class="title">Visit us</h2><div class="visit">
+<div><b>Address</b><br>G-3, 1210, 16th Main Road, MCHS Colony, 2nd Stage, BTM Layout, Bengaluru 560076<br>Opposite IS Colony Park</div>
+<div><b>Hours</b><br>About 7:30 AM to 11 PM daily<br><small>Listings differ slightly, please check before visiting.</small></div></div></section></div>
+<footer>Student project. Details from public listings on Zomato, Magicpin and Swiggy, checked 2 Dec 2026.</footer>
+<script src="menu.js"></script><script>
+const g=document.getElementById('menu-grid');
+MENU.forEach(c=>{const d=document.createElement('div');d.className='card';d.innerHTML='<h3>'+c.name+'</h3><ul>'+c.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>';g.appendChild(d)});
+</script></body></html>
